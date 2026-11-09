@@ -69,6 +69,15 @@
             "command": "\"$HOME/.claude/hooks/builtin-agent-context.sh\""
           }
         ]
+      },
+      {
+        "matcher": "Explore|Plan|explorer-fast|test-runner|researcher|researcher-fast",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" scope security"
+          }
+        ]
       }
     ]
   }
