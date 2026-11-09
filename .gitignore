@@ -21,6 +21,8 @@
 !hooks/**
 !output-styles/
 !output-styles/**
+!shared/
+!shared/**
 !skills/
 !skills/**
 

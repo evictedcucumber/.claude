@@ -18,6 +18,12 @@ These apply in every project, to the main session and to subagents.
   Follow my request or the repo's CLAUDE.md when either states a preference. Otherwise fast-forward when the target hasn't diverged, and merge with `--no-ff` when it has. Rebase or squash only when linear history is asked for, since they rewrite or drop the branch's commits.
 - Treat a branch checked out in a worktree, including a worktree nested inside the main checkout (such as `.claude/worktrees/<name>`), as a normal branch: the same merge rule of thumb, and no push. Refer to it by branch name, not by its directory.
 
+@shared/scope.md
+
+@shared/security.md
+
 ## Code
 
+- Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones.
+- Before reaching for an external tool, dependency, or research, check whether a short custom implementation or what you already know covers it. Use the external option only when it's clearly better, and say why.
 - Don't add unnecessary code comments that describe behaviour or reasons. Keep the comments and docstrings you do write short and concise, to prevent reading fatigue.
