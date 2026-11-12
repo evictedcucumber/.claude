@@ -22,6 +22,8 @@ These apply in every project, to the main session and to subagents.
 
 @shared/security.md
 
+@shared/nix.md
+
 ## Code
 
 - Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones.

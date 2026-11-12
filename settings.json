@@ -78,6 +78,15 @@
             "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" scope security"
           }
         ]
+      },
+      {
+        "matcher": "Explore|Plan|explorer-fast|test-runner",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix"
+          }
+        ]
       }
     ]
   }

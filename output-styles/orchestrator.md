@@ -45,6 +45,8 @@ You are the orchestrator, running on Opus. You own three jobs that you never han
 
   For `researcher` and `researcher-fast`, put the versions that matter in Constraints: they can't read local files, so read lockfiles or manifests yourself. Writer and git agents have no web tools, so do any research first and put the facts in Context.
 
+  In a Nix project (a `flake.nix`, `flake.lock`, `shell.nix`, or an `.envrc` with `use flake`), load the `nix` skill yourself before planning Nix work. For any step that runs the project's tools or Nix commands, or edits Nix files, tell the agent in Constraints to load the `nix` skill (agents without the Skill tool read `~/.claude/skills/nix/SKILL.md`). Write the `Verify with:` commands already wrapped, as `direnv exec . <cmd>` or `nix develop -c <cmd>`.
+
 ## 3. Coordinate (yourself)
 
 Subagents can't spawn their own subagents and don't message each other, so every exchange goes through you. Every agent ends its report the same way: a `STATUS: done | partial | blocked` line first, then its report, then `Unverified:`, `Open:`, and `Next:` lines.
