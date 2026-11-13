@@ -25,9 +25,11 @@
 # expand it into words the checks never saw.
 #
 # Test runners (npm test, pytest, cargo test, go test, ...) are opt-in via
-# --allow-tests. They EXECUTE PROJECT CODE (package.json scripts, Makefiles,
-# conftest.py, build.rs) with the user's privileges, so only enable them for
-# agents that review trusted code. Each runner has an allowlist of options;
+# --allow-tests, and so is "nix develop [--no-write-lock-file] -c <allowlisted
+# command>", which runs the command in the flake's default dev shell. They
+# EXECUTE PROJECT CODE (package.json scripts, Makefiles, conftest.py, build.rs,
+# shellHook) with the user's privileges, so only enable them for agents that
+# review trusted code. Each runner has an allowlist of options;
 # anything else is rejected. Every argument and option value must stay inside
 # the project ($CLAUDE_PROJECT_DIR): no ~, no .. components, and absolute paths
 # only under the project root (symlinks resolved when GNU realpath is
@@ -713,7 +715,8 @@ check_secrets() {
         | .env.*.local | */.env.*.local | .env.production | */.env.production \
         | .env.development | */.env.development | .env.staging | */.env.staging \
         | .env.test | */.env.test | *.config/gcloud | *.config/gcloud/* | *.azure | *.azure/* \
-        | *.pgpass | *.cargo/credentials* | *credentials.tfrc.json)
+        | *.pgpass | *.cargo/credentials* | *credentials.tfrc.json | *.config/sops \
+        | *.config/sops/* | *.config/age | *.config/age/* | *.config/nix/nix.conf)
         block "'$t' looks like a secret file" ;;
     esac
   done
@@ -721,7 +724,7 @@ check_secrets() {
 
 # $1 is the index of the command in segs.
 check_segment() {
-  local idx=$1 i t
+  local idx=$1 t
   toks=()
   IFS=$US read -ra toks <<<"${segs[idx]}" || true
   ((${#toks[@]} > 0)) || return 0 # empty command
@@ -737,11 +740,34 @@ check_segment() {
     esac
   done
   check_secrets
+  check_command 0
+}
 
+# Checks toks as one command. $1 is 1 when it runs under "nix develop -c".
+check_command() {
+  local nested=$1 i
+  cmdword=${toks[0]}
   case "$cmdword" in
     pwd | ls | cat | head | wc | grep | cut | jq | diff | echo | basename \
       | dirname | realpath | which | true | stat) ;;
-    cd) check_cd ;;
+    cd)
+      ((nested == 0)) || block "cd under nix develop has no effect"
+      check_cd ;;
+    nix)
+      # The dev shell evaluates the flake and runs its shellHook, which is
+      # project code, so it needs --allow-tests. No flake reference, and no nix
+      # option but --no-write-lock-file: only the default shell of the current
+      # directory.
+      ((ALLOW_TESTS == 1 && nested == 0)) || block "'nix' is not an allowlisted read-only command"
+      no_vars
+      i=2
+      [[ "${toks[2]:-}" != --no-write-lock-file ]] || i=3
+      if [[ "${toks[1]:-}" != develop || "${toks[i]:-}" != -c ]] || ((${#toks[@]} < i + 2)); then
+        block "only 'nix develop [--no-write-lock-file] -c <allowlisted command>' is allowed"
+      fi
+      cwd_ok || block "the working directory is outside the project"
+      toks=("${toks[@]:i+1}")
+      check_command 1 ;;
     tail)
       no_vars
       for ((i = 1; i < ${#toks[@]}; i++)); do

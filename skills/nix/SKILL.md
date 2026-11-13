@@ -9,16 +9,14 @@ Most projects have a `flake.nix` with a `devShells.<system>.default`, an `.envrc
 
 ## Run tools through the dev shell
 
-Your Bash tool doesn't load direnv, and every call starts a fresh shell, so the dev shell is never active on its own. The project's tools (compilers, linters, `just`, `lefthook`, `uv`) are often missing from PATH outside it. Wrap each command:
+Your Bash tool doesn't load direnv, and every call starts a fresh shell, so the dev shell is never active on its own. The project's tools (compilers, linters, `just`, `lefthook`, `uv`) are often missing from PATH outside it. Wrap each command as `nix develop -c <cmd>`. It re-evaluates the flake each time, so it takes a second or two. For a shell other than the default, use `nix develop .#<name> -c <cmd>`.
 
-1. `direnv exec . <cmd>`: preferred when the `.envrc` is allowed. nix-direnv caches the shell, so it takes well under a second.
-2. `nix develop -c <cmd>`: when direnv reports `.envrc is blocked`, there is no `.envrc`, or you need a shell other than the default (`nix develop .#<name> -c <cmd>`). It re-evaluates the flake each time, so it takes a second or two.
-
-- For several steps or pipes, wrap a shell: `direnv exec . bash -c 'cmd1 && cmd2'`.
+- Never use `direnv exec` or `direnv allow`. `direnv allow` permanently trusts the `.envrc`'s code to run on `cd`; tell the user they can allow it themselves.
+- For several steps or pipes, wrap a shell: `nix develop -c bash -c 'cmd1 && cmd2'`.
+- Read-only agents (`test-runner`, `code-reviewer`) run `nix develop --no-write-lock-file -c <cmd>`, so they never write `flake.lock`. `<cmd>` must be on their hook's allowlist, such as a test runner: no flake reference, no other `nix` options, and no `bash -c`.
 - Never run `nix develop` or `nix-shell` without `-c`/`--run`. An interactive shell hangs the tool call.
 - The first run after `flake.nix` or `flake.lock` changes rebuilds the shell, which can take minutes. Set a long timeout instead of retrying.
-- A new git worktree is a new path, so its `.envrc` is blocked. Don't run `direnv allow`, since it permanently trusts that file's code to run on `cd`. Use `nix develop -c`, and tell the user they can allow it themselves.
-- A git hook that fails with "command not found" needs the dev shell. Run the commit through `direnv exec . git commit ...` (or `nix develop -c`). Never bypass the hook.
+- A git hook that fails with "command not found" needs the dev shell. Run the commit through `nix develop -c git commit ...`. Never bypass the hook.
 - For a one-off tool the shell lacks, use `nix shell nixpkgs#<pkg> -c <cmd>`. If the project needs it permanently, propose adding it to the dev shell's `packages`.
 - Never install with `nix-env -i`, `nix profile install`, `nix-channel`, `pip install --user`, `npm -g`, or `cargo install`. Don't use `curl | sh` installers either.
 
@@ -38,7 +36,7 @@ Flakes copy only git-tracked files into the store. A new file that isn't tracked
 - Format with the project's formatter: `nix fmt` (or `nix fmt -- <files>`). Don't introduce a different one.
 - In `''…''` strings, such as `shellHook`, escape shell interpolation as `''${VAR}`.
 - `config.allowUnfree` applies per `import nixpkgs { … }`. An extra nixpkgs instance, such as a stable overlay, needs it passed through too.
-- Set dev-shell environment variables as `mkShell` attributes. Keep `shellHook` short, since it runs on every `direnv exec`.
+- Set dev-shell environment variables as `mkShell` attributes. Keep `shellHook` short, since it runs on every `nix develop -c`.
 
 ## Fixed-output hashes
 

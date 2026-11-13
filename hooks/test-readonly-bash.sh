@@ -160,6 +160,10 @@ block ro sed -i s/a/b/ x
 block ro rm -rf x
 block ro curl https://example.com
 # --- secret files (best effort)
+block ro cat ~/.config/sops/age/keys.txt
+block ro ls ~/.config/sops
+block ro cat ~/.config/age/key.txt
+block ro cat ~/.config/nix/nix.conf
 block ro cat ~/.ssh/id_rsa
 block ro cat ~/'.ssh'/config
 block ro ls ~/.ssh
@@ -170,6 +174,44 @@ block ro cat ~/.aws/credentials
 block ro cat ~/.netrc
 block ro cat ~/.config/gh/hosts.yml
 allow ro cat .env.example
+# --- nix develop -c <allowlisted command>, only with --allow-tests
+allow tests nix develop -c pytest -q
+allow tests nix develop -c cargo test --workspace
+allow tests nix develop -c git status
+allow tests nix develop -c ls | head
+allow tests nix develop --no-write-lock-file -c pytest -q
+allow tests nix develop --no-write-lock-file -c git status
+block ro nix develop --no-write-lock-file -c pytest -q
+block tests nix develop --no-write-lock-file
+block tests nix develop --no-write-lock-file -c
+block tests nix develop --no-write-lock-file -c rm -rf x
+block tests nix develop --no-write-lock-file --impure -c pytest
+block tests nix develop --no-write-lock-file --no-write-lock-file -c pytest
+block tests nix develop -c --no-write-lock-file pytest
+block ro nix develop -c pytest -q
+block ro nix develop -c ls
+block tests nix develop
+block tests nix develop -c
+block tests nix develop -c rm -rf x
+block tests nix develop -c bash -c 'rm x'
+block tests nix develop -c pytest --rootdir=/tmp
+block tests nix develop -c pytest /tmp/x
+block tests nix develop -c find . -delete
+block tests nix develop -c git push
+block tests nix develop -c cat .env
+block tests nix develop -c cd ./sub
+block tests nix develop -c nix develop -c ls
+block tests nix develop .#ci -c pytest
+block tests nix develop /tmp/flake -c pytest
+block tests nix develop --impure -c pytest
+block tests nix develop --command pytest
+block tests nix develop -c "$X"
+block tests nix develop -c $X
+block tests nix build
+block tests nix run nixpkgs#hello
+block tests nix shell nixpkgs#hello -c hello
+block tests direnv exec . pytest -q
+block tests /tmp /repo nix develop -c pytest
 # --- test runners are off unless --allow-tests
 block ro npm test
 block ro pytest
