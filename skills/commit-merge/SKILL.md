@@ -3,7 +3,7 @@ name: commit-merge
 description: Commit the uncommitted changes in the current branch or worktree, then merge that branch into the main branch locally. No push, pull, fetch, rebase, tag, or branch deletion.
 argument-hint: "[message or hint] [-- paths...] [--into <branch>]"
 disable-model-invocation: true
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rev-parse:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git worktree list:*), Bash(git ls-files:*), Bash(git symbolic-ref:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git rev-list:*), Bash(git merge:*), Bash(git switch:*), Bash(git -C:*), Read, Edit
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rev-parse:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git worktree list:*), Bash(git ls-files:*), Bash(git symbolic-ref:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git rev-list:*), Bash(git merge:*), Bash(git switch:*), Bash(git -C * status *), Bash(git -C * merge *), Bash(git -C * commit *), Bash(git -C * log *), Bash(git -C * rev-parse *), Read, Edit
 ---
 
 Run this only because the user typed `/commit-merge`. Never start it on your own or from a brief.
