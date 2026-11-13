@@ -12,13 +12,15 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Shellcheck
         run: shellcheck hooks/*.sh
       - name: Read-only hook tests
         run: hooks/test-readonly-bash.sh
       - name: Built-in agent context hook output
         run: hooks/builtin-agent-context.sh | jq -e '.hookSpecificOutput.hookEventName == "SubagentStart"'
+      - name: Shared rules hook output
+        run: hooks/shared-rules-context.sh scope security nix | jq -e '.hookSpecificOutput.additionalContext | length > 0'
       - name: Validate settings.json
         run: |
           pipx run check-jsonschema==0.38.2 \
