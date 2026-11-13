@@ -3,7 +3,10 @@
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1",
-    "GIT_OPTIONAL_LOCKS": "0"
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "safe.bareRepository",
+    "GIT_CONFIG_VALUE_0": "explicit"
   },
   "permissions": {
     "deny": [
@@ -23,6 +26,9 @@
       "Read(~/.pgpass)",
       "Read(~/.cargo/credentials*)",
       "Read(~/.terraform.d/credentials.tfrc.json)",
+      "Read(~/.config/sops/**)",
+      "Read(~/.config/age/**)",
+      "Read(~/.config/nix/nix.conf)",
       "Read(**/.env)",
       "Read(//**/.env)",
       "Read(**/.env.local)",
@@ -47,6 +53,9 @@
   "outputStyle": "Orchestrator",
   "autoCompactWindow": 200000,
   "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
     "claude-opus-5-5": {
       "effortLevel": "medium"
     },
