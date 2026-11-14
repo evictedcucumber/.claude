@@ -24,6 +24,11 @@ These apply in every project, to the main session and to subagents.
 
 @shared/nix.md
 
+## Artifacts
+
+- Keep every artifact you create private and unshared. Never share one, publish it publicly, or change who can access it unless I ask for that in the prompt.
+- Never suggest, offer, or list sharing an artifact as a next step, and don't ask whether I want it shared.
+
 ## Code
 
 - Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones.
