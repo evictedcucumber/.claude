@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # SubagentStart hook: additions for the built-in Explore and Plan agents, which skip CLAUDE.md.
+# A hook adds to their built-in prompts; an agent file with the same name would replace them.
 set -euo pipefail
 
 cat <<'JSON'
