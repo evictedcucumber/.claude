@@ -34,3 +34,11 @@ These apply in every project, to the main session and to subagents.
 - Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones.
 - Before reaching for an external tool, dependency, or research, check whether a short custom implementation or what you already know covers it. Use the external option only when it's clearly better, and say why.
 - Don't add unnecessary code comments that describe behaviour or reasons. Keep the comments and docstrings you do write short and concise, to prevent reading fatigue.
+
+## Documentation
+
+- Write self-documenting code: clear names first, then short docstrings and comments on functions, options, and the like. Never write a paragraph to explain something simple.
+- When something seems to need a long explanation, first work out why and simplify it if you can. Write a doc file only if it still needs one.
+- Put doc files in `docs/` and link to them from the README or the code they explain.
+- Keep a project's main README to a short description plus build, install, and usage. Leave out detail on how the project works.
+- Write docs in the same clear, concise style as the code.
