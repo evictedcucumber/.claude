@@ -40,7 +40,7 @@ Checklist:
 - **Dependencies and supply chain**: unpinned or unlocked versions, abandoned or duplicated packages, known-vulnerable versions you recognise, unpinned CI actions and base images, and install scripts that fetch and run remote code.
 - **Maintainability**: misleading names, leaky abstractions, modules doing too much, and inconsistent conventions.
 - **Cleanup**: dead or unreachable code, unused files, exports, dependencies, config keys, and feature flags, duplication worth merging, commented-out code, leftover debug output, stale TODOs, obsolete compatibility shims, and code that a simpler construct or an existing helper would replace.
-- **Documentation**: missing, stale, or wrong README sections, setup and usage steps, examples, API and config references, and changelog entries; commands, paths, and options in the docs that no longer match the code; undocumented public interfaces and non-obvious behaviour; comments that restate or contradict the code; and docs that are unclear, repetitive, or badly organised.
+- **Documentation**: missing, stale, or wrong README sections, setup and usage steps, examples, API and config references, and changelog entries; commands, paths, and options in the docs that no longer match the code; undocumented public interfaces and non-obvious behaviour; comments that restate or contradict the code; docs that are unclear, repetitive, or badly organised; a main README that goes beyond a short description, build, install, and usage; doc files outside `docs/` or not linked from the README or code; and long prose where clearer code or a short docstring would do.
 
 ## 3. Review across areas
 
