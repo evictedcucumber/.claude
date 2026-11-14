@@ -23,6 +23,8 @@
 !output-styles/**
 !shared/
 !shared/**
+!docs/
+!docs/**
 !skills/
 !skills/**
 
