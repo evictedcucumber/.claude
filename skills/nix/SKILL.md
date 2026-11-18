@@ -17,7 +17,7 @@ Your Bash tool doesn't load direnv, and every call starts a fresh shell, so the 
 - Never run `nix develop` or `nix-shell` without `-c`/`--run`. An interactive shell hangs the tool call.
 - The first run after `flake.nix` or `flake.lock` changes rebuilds the shell, which can take minutes. Set a long timeout instead of retrying.
 - A git hook that fails with "command not found" needs the dev shell. Run the commit through `nix develop -c git commit ...`. Never bypass the hook.
-- For a one-off tool the shell lacks, use `nix shell nixpkgs#<pkg> -c <cmd>`. If the project needs it permanently, propose adding it to the dev shell's `packages`.
+- For a one-off tool the shell lacks, use `nix shell github:evictedcucumber/nixpkgs#<pkg> -c <cmd>`. If the project needs it permanently, propose adding it to the dev shell's `packages`.
 - Never install with `nix-env -i`, `nix profile install`, `nix-channel`, `pip install --user`, `npm -g`, or `cargo install`. Don't use `curl | sh` installers either.
 
 ## Flakes only see files git tracks
@@ -27,6 +27,21 @@ Flakes copy only git-tracked files into the store. A new file that isn't tracked
 - Run `git add -N <path>` (intent to add) on each new file before you build, evaluate, or enter the shell. It stages no content and makes no commit.
 - Gitignored files are invisible to the flake as well. If a repo's `.gitignore` is an allowlist, a new file also needs a `!` rule.
 - The "Git tree is dirty" warning is harmless.
+
+## Use my custom nixpkgs
+
+My projects take nixpkgs from my custom nixpkgs: nixpkgs plus my own packages and overrides, `x86_64-linux` only. Its README covers every output.
+
+- In a flake, add it and make `nixpkgs` follow it:
+
+  ```nix
+  my-nixpkgs.url = "github:evictedcucumber/nixpkgs";
+  nixpkgs.follows = "my-nixpkgs/nixpkgs";
+  home-manager.follows = "my-nixpkgs/home-manager"; # only if the flake uses home-manager
+  ```
+
+- Apply `my-nixpkgs.overlays.default` in each `import nixpkgs { … }`, or `nixpkgs.overlays` in NixOS, so `pkgs.<name>` includes my packages.
+- If an existing flake takes nixpkgs straight from `NixOS/nixpkgs`, ask before switching it, since that changes `flake.lock` and package versions.
 
 ## Editing Nix files
 
