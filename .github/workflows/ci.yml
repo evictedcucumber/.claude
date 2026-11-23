@@ -20,7 +20,7 @@ jobs:
       - name: Built-in agent context hook output
         run: hooks/builtin-agent-context.sh | jq -e '.hookSpecificOutput.hookEventName == "SubagentStart"'
       - name: Shared rules hook output
-        run: hooks/shared-rules-context.sh scope security nix | jq -e '.hookSpecificOutput.additionalContext | length > 0'
+        run: hooks/shared-rules-context.sh scope security nix powershell bash justfile | jq -e '.hookSpecificOutput.additionalContext | length > 0'
       - name: Validate settings.json
         run: |
           pipx run check-jsonschema==0.38.2 \

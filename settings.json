@@ -95,7 +95,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix powershell"
+            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix powershell bash justfile"
           }
         ]
       }

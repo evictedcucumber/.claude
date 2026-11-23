@@ -26,7 +26,7 @@ The rest of this file holds what has no such place: `settings.json` can't carry 
   - Git reads only one `GIT_CONFIG_COUNT` list. These values replace any you export before starting Claude Code, and a dev shell or script that sets its own turns the protection off for its commands.
 - `POWERSHELL_TELEMETRY_OPTOUT=1`, `POWERSHELL_UPDATECHECK=Off`: `pwsh` run by Claude Code sends no startup telemetry and doesn't check for updates.
 - `GIT_OPTIONAL_LOCKS=0`: read-only git commands don't take `.git/index.lock`, so a reviewer doesn't collide with a worker in the same checkout.
-- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md` and `powershell.md` aren't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
+- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md`, `powershell.md`, `bash.md`, and `justfile.md` aren't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
 
 ## Choices that span files
 

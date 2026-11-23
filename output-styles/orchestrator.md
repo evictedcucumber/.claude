@@ -51,6 +51,8 @@ You are the orchestrator, running on Opus, or on Fable when I select it. You own
 
   For PowerShell work, load the `powershell` skill yourself before planning it, and tell the agent in Constraints to load it (agents without the Skill tool read `~/.claude/skills/powershell/SKILL.md`). For `test-runner` and `code-reviewer`, write lint and test runs as `pwsh -NoProfile -NonInteractive -Command Invoke-Pester <options>` or `Invoke-ScriptAnalyzer <options>`, the only PowerShell their hook allows.
 
+  For any step that writes, edits, debugs, or runs shell scripts, or shell in a justfile, Makefile, CI step, or Nix `shellHook`, tell the agent in Constraints to load the `bash` skill (agents without the Skill tool read `~/.claude/skills/bash/SKILL.md`). For a step that adds, edits, or runs justfile recipes, or adds a task runner, name the `justfile` skill the same way.
+
 ## 3. Coordinate (yourself)
 
 Subagents can't spawn their own subagents and don't message each other, so every exchange goes through you. Every agent ends its report the same way: a `STATUS: done | partial | blocked` line first, then its report, then `Unverified:`, `Open:`, and `Next:` lines.
