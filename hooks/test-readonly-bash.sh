@@ -429,6 +429,105 @@ block ro cat ~/.azure/accessTokens.json
 block ro cat ~/.pgpass
 block ro cat ~/.cargo/credentials.toml
 block ro cat ~/.terraform.d/credentials.tfrc.json
+# --- Invoke-Pester and Invoke-ScriptAnalyzer via pwsh (arguments become PowerShell source)
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./tests -Output Detailed
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester
+allow tests pwsh -NoProfile -NonInteractive -Command invoke-pester -path ./tests
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -FullNameFilter '*Get-Foo*'
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -TagFilter Unit -ExcludeTagFilter Slow -ExcludePath ./tests/old
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+allow tests pwsh -NoProfile -NonInteractive -Command INVOKE-SCRIPTANALYZER -Path ./src -Severity Error -IncludeRule 'PSAvoid*' -ExcludeRule PSUseShouldProcessForStateChangingFunctions -ReportSummary
+allow tests nix develop --no-write-lock-file -c pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./tests
+block ro pwsh -NoProfile -NonInteractive -Command Invoke-Pester
+block ro nix develop --no-write-lock-file -c pwsh -NoProfile -NonInteractive -Command Invoke-Pester
+block tests /tmp /repo pwsh -NoProfile -NonInteractive -Command Invoke-Pester
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Fix
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -Fix
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -CI
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -EnableExit
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Container x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Configuration x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -CustomRulePath x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -RecurseCustomRulePath
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester --%
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester --
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Pa ./tests
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path:./tests
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Recurse
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Output Detailed
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester ./tests
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./a ./b
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Output Detailed Extra
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Output none
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Output results.xml
+allow tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -Severity ParseError
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -Severity ./x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer ./x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Recurse ./x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -ReportSummary x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./tests -Output
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -Recurse -Settings
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path -Output Detailed
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path -Recurse
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Path . -PSPath x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-ScriptAnalyzer -Profile ./x.psd1
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a;b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a$b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a(b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a{b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path "a'b"
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a"b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a`b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a,b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a@b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a#b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a|b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a:b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a=b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a&b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a<b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a>b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path 'a\b'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ''
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path $X
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -FullNameFilter *Foo*
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ../x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./a/../../x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path /etc
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ~/x
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path .env
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester –Fix
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester –Path ./tests
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ./tést
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path ‘x’
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Pаth ./tests
+block tests pwsh -File x.ps1
+block tests pwsh -NoProfile -NonInteractive -File x.ps1
+block tests pwsh -c Invoke-Pester
+block tests pwsh -NoProfile -NonInteractive -c Invoke-Pester
+block tests pwsh -NoProfile -NonInteractive -EncodedCommand SQBuAHYAbwBrAGUA
+block tests pwsh -NoProfile -Command Invoke-Pester
+block tests pwsh -NonInteractive -Command Invoke-Pester
+block tests pwsh -Command Invoke-Pester
+block tests pwsh -NonInteractive -NoProfile -Command Invoke-Pester
+block tests pwsh -noprofile -noninteractive -command Invoke-Pester
+block tests pwsh -NoProfile -NonInteractive -NoLogo -Command Invoke-Pester
+block tests pwsh -NoProfile -NonInteractive -Command Remove-Item x
+block tests pwsh -NoProfile -NonInteractive -Command 'Invoke-Pester; Remove-Item x'
+block tests pwsh -NoProfile -NonInteractive -Command 'Invoke-Pester -Path ./tests'
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester2
+block tests pwsh -NoProfile -NonInteractive -Command Invoke-Pester\;Remove-Item
+block tests pwsh -NoProfile -NonInteractive -Command ./x.ps1
+block tests pwsh -NoProfile -NonInteractive -Command
+block tests pwsh
+block tests pwsh.exe -NoProfile -NonInteractive -Command Invoke-Pester
+block tests powershell -NoProfile -NonInteractive -Command Invoke-Pester
+block tests powershell.exe -NoProfile -NonInteractive -Command Invoke-Pester
+block tests /usr/bin/pwsh -NoProfile -NonInteractive -Command Invoke-Pester
+block tests nix develop -c pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Fix
 CASES
 
 # Working directory and project root. Each case is
@@ -442,6 +541,8 @@ block tests /tmp /repo npm test
 block tests /tmp /repo cd ./x
 allow tests /repo/sub /repo pytest
 allow tests /repo/sub /repo pytest /repo/other/tests
+allow tests /repo/sub /repo pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path /repo/tests
+block tests /repo/sub /repo pwsh -NoProfile -NonInteractive -Command Invoke-Pester -Path /repo/../x
 block tests /repo/sub /repo pytest ../x
 allow ro /tmp /repo ls
 block ro /tmp /repo git status

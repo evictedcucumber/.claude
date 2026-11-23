@@ -24,7 +24,8 @@
 # recorded, and commands whose flags matter reject it, because bash would
 # expand it into words the checks never saw.
 #
-# Test runners (npm test, pytest, cargo test, go test, ...) are opt-in via
+# Test runners (npm test, pytest, cargo test, go test, Invoke-Pester and
+# Invoke-ScriptAnalyzer via pwsh, ...) are opt-in via
 # --allow-tests, and so is "nix develop [--no-write-lock-file] -c <allowlisted
 # command>", which runs the command in the flake's default dev shell. They
 # EXECUTE PROJECT CODE (package.json scripts, Makefiles, conftest.py, build.rs,
@@ -353,6 +354,10 @@ is_test_cmd() {
     # --no stops npx from downloading a missing package from the registry.
     npx) local d=${toks[3]:-}
       [[ "$b" == --no && ( "$c" == jest || ( "$c" == vitest && "$d" == run ) ) ]] ;;
+    pwsh) local d=${toks[3]:-} e
+      e=$(LC_ALL=C lower "${toks[4]:-}")
+      [[ "$b" == -NoProfile && "$c" == -NonInteractive && "$d" == -Command \
+        && ( "$e" == invoke-pester || "$e" == invoke-scriptanalyzer ) ]] ;;
     *) return 1 ;;
   esac
 }
@@ -556,6 +561,39 @@ check_go_args() {
   done
 }
 
+# Invoke-Pester and Invoke-ScriptAnalyzer. pwsh -Command parses its arguments
+# as PowerShell source, so each must be an allowlisted option name or a plain
+# word. The C locale keeps Unicode dashes, quotes and letters from matching.
+# Values are never positional: each follows an option that takes exactly one.
+check_pwsh_args() {
+  local LC_ALL=C i t allowed opt=
+  case "$(lower "${toks[4]}")" in
+    invoke-pester) allowed=" -path -excludepath -tagfilter -excludetagfilter -fullnamefilter -output " ;;
+    *) allowed=" -path -recurse -settings -severity -includerule -excluderule -reportsummary " ;;
+  esac
+  for ((i = 5; i < ${#toks[@]}; i++)); do
+    t=${toks[i]}
+    if [[ "$t" =~ ^-[A-Za-z]+$ ]]; then
+      [[ -z "$opt" ]] || block "'$opt' needs a value, not '$t'"
+      [[ "$allowed" == *" $(lower "$t") "* ]] || block "'$t' is not an allowlisted ${toks[4]} option"
+      case "$(lower "$t")" in -recurse | -reportsummary) ;; *) opt=$t ;; esac
+    elif [[ "$t" =~ ^[A-Za-z0-9_./*-]+$ && "$t" != -* ]]; then
+      [[ -n "$opt" ]] || block "'$t' is a value with no option before it"
+      # Old Pester reads -Output as -OutputXml, a file to write.
+      case "$(lower "$opt")=$(lower "$t")" in
+        -output=diagnostic | -output=detailed | -output=normal | -output=minimal | -output=none \
+          | -severity=error | -severity=warning | -severity=information | -severity=parseerror) ;;
+        -output=* | -severity=*) block "'$t' is not an allowed $opt value" ;;
+        *) check_path_word "$t" ;;
+      esac
+      opt=
+    else
+      block "'$t' is not a plain option or value for pwsh"
+    fi
+  done
+  [[ -z "$opt" ]] || block "'$opt' needs a value"
+}
+
 # cargo test: cargo options, then libtest options after --.
 check_cargo_args() {
   local i t name val s j ch rest libtest=0
@@ -625,6 +663,7 @@ check_test_flags() {
     npx) if [[ "${toks[2]}" == jest ]]; then check_node_args 3; else check_node_args 4; fi ;;
     cargo) check_cargo_args 2 ;;
     go) check_go_args 2 ;;
+    pwsh) check_pwsh_args ;;
     make)
       # make runs whatever the Makefile says, so allow only plain "make test" with a
       # few scheduling flags (no other targets, variables, -C, -f, -E, ...).

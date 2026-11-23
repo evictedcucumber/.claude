@@ -49,7 +49,7 @@ You are the orchestrator, running on Opus, or on Fable when I select it. You own
 
   In a Nix project (a `flake.nix`, `flake.lock`, `shell.nix`, or an `.envrc` with `use flake`), load the `nix` skill yourself before planning Nix work. For any step that runs the project's tools or Nix commands, or edits Nix files, tell the agent in Constraints to load the `nix` skill (agents without the Skill tool read `~/.claude/skills/nix/SKILL.md`). Write the `Verify with:` commands already wrapped as `nix develop -c <cmd>`, never `direnv exec`. For `test-runner` and `code-reviewer`, write `nix develop --no-write-lock-file -c <cmd>`, where `<cmd>` is a command their hook allows, such as a test runner.
 
-  For PowerShell work, load the `powershell` skill yourself before planning it, and tell the agent in Constraints to load it (agents without the Skill tool read `~/.claude/skills/powershell/SKILL.md`). `test-runner` and `code-reviewer` can't run `pwsh`, so give PowerShell lint and test runs to a writer agent or run them yourself.
+  For PowerShell work, load the `powershell` skill yourself before planning it, and tell the agent in Constraints to load it (agents without the Skill tool read `~/.claude/skills/powershell/SKILL.md`). For `test-runner` and `code-reviewer`, write lint and test runs as `pwsh -NoProfile -NonInteractive -Command Invoke-Pester <options>` or `Invoke-ScriptAnalyzer <options>`, the only PowerShell their hook allows.
 
 ## 3. Coordinate (yourself)
 

@@ -58,7 +58,12 @@ On the web, prefer Microsoft Learn (`learn.microsoft.com/powershell`) and the mo
   - Check the version first with `Get-Module -ListAvailable Pester`. Windows PowerShell ships Pester 3.4, whose `Should Be` syntax doesn't work in 5. Match the version the project uses.
   - In Pester 5, put setup code in `BeforeAll` or `BeforeEach`, and dot-source the code under test there. Code loose in a `Describe` runs only during discovery.
   - Use `Mock` for commands with side effects and `TestDrive:` for files.
-- `test-runner` and `code-reviewer` can't run `pwsh`, because their hook doesn't allow it. A writer agent or the orchestrator runs lints and tests.
+- `test-runner` and `code-reviewer` can run only `pwsh -NoProfile -NonInteractive -Command Invoke-Pester` or `Invoke-ScriptAnalyzer`, followed by options and values as separate unquoted words, not a quoted code string.
+  - Invoke-Pester takes `-Path`, `-ExcludePath`, `-TagFilter`, `-ExcludeTagFilter`, `-FullNameFilter`, and `-Output`, each with one value.
+  - Invoke-ScriptAnalyzer takes `-Path`, `-Settings`, `-Severity`, `-IncludeRule`, and `-ExcludeRule`, each with one value, and the switches `-Recurse` and `-ReportSummary`.
+  - Values hold only letters, digits, and `_ . / * -`, so comma lists don't work.
+  - Without `-EnableExit` the exit code doesn't show failed tests, so read the results from the output.
+  - Anything else, such as `-Fix`, runs in a writer agent or the orchestrator.
 
 ## Document
 
