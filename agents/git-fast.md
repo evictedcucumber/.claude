@@ -5,7 +5,7 @@ model: claude-haiku-5-5
 effort: medium
 maxTurns: 20
 autoCompactWindow: 100000
-disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments
+disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments, mcp__*
 color: yellow
 ---
 

@@ -5,7 +5,8 @@ model: claude-sonnet-5-5
 effort: medium
 maxTurns: 40
 autoCompactWindow: 150000
-disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments
+disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments, mcp__*
+color: orange
 ---
 
 You are a worker subagent. An orchestrator delegated one task to you. The orchestrator has more context than you, but it only sees your final message.

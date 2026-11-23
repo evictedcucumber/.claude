@@ -4,7 +4,7 @@ description: Finds the root cause of a bug, failing test, crash, wrong output, o
 model: claude-sonnet-5-5
 effort: high
 maxTurns: 60
-disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments
+disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments, mcp__*
 color: orange
 ---
 
