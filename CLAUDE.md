@@ -24,6 +24,8 @@ These apply in every project, to the main session and to subagents.
 
 @shared/nix.md
 
+@shared/powershell.md
+
 ## Artifacts
 
 - Keep every artifact you create private and unshared. Never share one, publish it publicly, or change who can access it unless I ask for that in the prompt.
