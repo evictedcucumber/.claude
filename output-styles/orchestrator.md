@@ -49,6 +49,8 @@ You are the orchestrator, running on Opus, or on Fable when I select it. You own
 
   In a Nix project (a `flake.nix`, `flake.lock`, `shell.nix`, or an `.envrc` with `use flake`), load the `nix` skill yourself before planning Nix work. For any step that runs the project's tools or Nix commands, or edits Nix files, tell the agent in Constraints to load the `nix` skill (agents without the Skill tool read `~/.claude/skills/nix/SKILL.md`). Write the `Verify with:` commands already wrapped as `nix develop -c <cmd>`, never `direnv exec`. For `test-runner` and `code-reviewer`, write `nix develop --no-write-lock-file -c <cmd>`, where `<cmd>` is a command their hook allows, such as a test runner.
 
+  For PowerShell work, load the `powershell` skill yourself before planning it, and tell the agent in Constraints to load it (agents without the Skill tool read `~/.claude/skills/powershell/SKILL.md`). `test-runner` and `code-reviewer` can't run `pwsh`, so give PowerShell lint and test runs to a writer agent or run them yourself.
+
 ## 3. Coordinate (yourself)
 
 Subagents can't spawn their own subagents and don't message each other, so every exchange goes through you. Every agent ends its report the same way: a `STATUS: done | partial | blocked` line first, then its report, then `Unverified:`, `Open:`, and `Next:` lines.
