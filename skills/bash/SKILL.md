@@ -19,7 +19,8 @@ Read the project's CLAUDE.md, README, and existing scripts first: their shebang,
 
 ## Writing scripts
 
-- Shebang `#!/usr/bin/env bash`; NixOS has no `/bin/bash`. Write `#!/bin/sh` and POSIX-only syntax only when the script must run under `sh` (dash, busybox).
+- Write Bash. Bash is my standard shell. Don't use `sh`, `zsh`, `fish`, or another shell unless I ask for it, or you're editing an existing script written for it. If a target can only run `sh` (dash, busybox), tell me and ask before writing POSIX `sh`.
+- Shebang `#!/usr/bin/env bash`; NixOS has no `/bin/bash`.
 - Start with `set -euo pipefail`, and know its gaps:
   - `-e` doesn't fire inside `if`, `while`, `&&`, or `||` conditions, or in functions called from them.
   - `local x=$(cmd)` and `export x=$(cmd)` hide `cmd`'s failure. Declare first, then assign.
