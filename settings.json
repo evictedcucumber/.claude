@@ -6,7 +6,9 @@
     "GIT_OPTIONAL_LOCKS": "0",
     "GIT_CONFIG_COUNT": "1",
     "GIT_CONFIG_KEY_0": "safe.bareRepository",
-    "GIT_CONFIG_VALUE_0": "explicit"
+    "GIT_CONFIG_VALUE_0": "explicit",
+    "POWERSHELL_TELEMETRY_OPTOUT": "1",
+    "POWERSHELL_UPDATECHECK": "Off"
   },
   "permissions": {
     "deny": [

@@ -24,6 +24,7 @@ The rest of this file holds what has no such place: `settings.json` can't carry 
 - `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0`: set `safe.bareRepository=explicit` for git run by Claude Code, so a bare repository shipped inside a hostile repo can't get its `config` run by `git log -p` or `git show`.
   - `fatal: cannot use bare repository` means this setting fired; pass `--git-dir` to work in a bare repo of your own.
   - Git reads only one `GIT_CONFIG_COUNT` list. These values replace any you export before starting Claude Code, and a dev shell or script that sets its own turns the protection off for its commands.
+- `POWERSHELL_TELEMETRY_OPTOUT=1`, `POWERSHELL_UPDATECHECK=Off`: `pwsh` run by Claude Code sends no startup telemetry and doesn't check for updates.
 - `GIT_OPTIONAL_LOCKS=0`: read-only git commands don't take `.git/index.lock`, so a reviewer doesn't collide with a worker in the same checkout.
 - `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md` and `powershell.md` aren't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
 
