@@ -17,7 +17,7 @@ Read the project's CLAUDE.md, README, and justfile first: their conventions win 
 
 ## Reading and running
 
-- `just --list` shows recipes and their descriptions, `just --show <recipe>` prints one, and `just --dry-run <recipe>` prints its commands without running them. None of these runs backticks.
+- `just --list` shows recipes and their descriptions, `just --show <recipe>` prints one, and `just --dry-run <recipe>` prints its commands without running them. `--list` and `--show` never run backticks. `--dry-run` doesn't either, unless the justfile sets `dry-run`, so read its settings first.
 - Running any recipe, or `just --evaluate`, runs every top-level backtick assignment, even ones the recipe doesn't use. Read them before running anything in an untrusted justfile.
 - `just` finds the justfile in the current or a parent directory and runs recipes from the justfile's directory.
 - `[confirm]` recipes fail without a terminal. Pass `--yes` only for a recipe the user approved.

@@ -62,7 +62,7 @@ On the web, prefer Microsoft Learn (`learn.microsoft.com/powershell`) and the mo
   - Invoke-Pester takes `-Path`, `-ExcludePath`, `-TagFilter`, `-ExcludeTagFilter`, `-FullNameFilter`, and `-Output`, each with one value.
   - Invoke-ScriptAnalyzer takes `-Path`, `-Settings`, `-Severity`, `-IncludeRule`, and `-ExcludeRule`, each with one value, and the switches `-Recurse` and `-ReportSummary`.
   - Values hold only letters, digits, and `_ . / * -`, so comma lists don't work.
-  - Without `-EnableExit` the exit code doesn't show failed tests, so read the results from the output.
+  - The hook doesn't allow `-CI` or `-EnableExit`, the switches that make the exit code reflect failed tests, so read the results from the output.
   - Anything else, such as `-Fix`, runs in a writer agent or the orchestrator.
 
 ## Document

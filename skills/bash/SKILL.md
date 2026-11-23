@@ -55,7 +55,7 @@ Read the project's CLAUDE.md, README, and existing scripts first: their shebang,
 ## Checking
 
 - `bash -n <script>` checks syntax.
-- `shellcheck <files>` (`-s sh` for `sh` scripts). If it's not on PATH, use the dev shell or `nix shell github:evictedcucumber/nixpkgs#shellcheck -c shellcheck <files>`.
+- `shellcheck <files>` (`-s sh` for `sh` scripts). If it's not on PATH, use the dev shell or `nix shell nixpkgs#shellcheck -c shellcheck <files>`.
 - Fix warnings instead of silencing them. When a disable is right, put `# shellcheck disable=SC#### # <reason>` on the line above the one it covers, never file-wide.
 - Test the inputs that break scripts: empty values, spaces, glob characters, a leading `-`, newlines in file names, missing files, and failing commands. If the project has script tests (bats, a table-driven test script), add a case.
 

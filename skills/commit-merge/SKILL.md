@@ -3,7 +3,7 @@ name: commit-merge
 description: Commit the uncommitted changes in the current branch or worktree, then merge that branch into the main branch locally. No push, pull, fetch, rebase, tag, or branch deletion.
 argument-hint: "[message or hint] [-- paths...] [--into <branch>]"
 disable-model-invocation: true
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rev-parse:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git worktree list:*), Bash(git ls-files:*), Bash(git symbolic-ref:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git rev-list:*), Bash(git merge:*), Bash(git switch:*), Bash(git -C * status *), Bash(git -C * merge *), Bash(git -C * commit *), Bash(git -C * log *), Bash(git -C * rev-parse *), Read, Edit
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rev-parse:*), Bash(git branch --show-current), Bash(git branch --list:*), Bash(git worktree list:*), Bash(git ls-files:*), Bash(git symbolic-ref:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git rev-list:*), Bash(git merge:*), Bash(git switch:*), Bash(git -C * status *), Bash(git -C * merge *), Bash(git -C * log *), Bash(git -C * rev-parse *), Read, Edit
 ---
 
 Run this only because the user typed `/commit-merge`. Never start it on your own or from a brief.
@@ -32,7 +32,7 @@ Read `${CLAUDE_SKILL_DIR}/../commit/SKILL.md` and follow its Scope and Steps for
 
 ## 3. Check for conflicts
 
-Before switching branches or merging, dry-run the merge: `git merge-tree --write-tree --name-only --no-messages <target> <source>`. It changes nothing in any checkout. Exit 0 means it merges cleanly; go to step 5. Exit 1 means it conflicts, and the output lists the conflicting files after the tree SHA; go to step 4.
+Before switching branches or merging, dry-run the merge: `git merge-tree --write-tree --name-only --no-messages <target> <source>`. It changes nothing in any checkout. Exit 0 means it merges cleanly; go to step 5. Exit 1 means it conflicts, and the output lists the conflicting files after the tree SHA; go to step 4. Any other result (old git, unrelated histories, bad ref): stop and report.
 
 ## 4. Resolve conflicts on the source branch
 
