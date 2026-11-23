@@ -28,6 +28,7 @@ Skills:
 - `/commit-merge`: commits, then merges the branch into the main branch locally, without pushing or pulling
 - `/project-review [instructions]`: read-only review of the whole project
 - `nix`: loaded by Claude in Nix projects; not run by hand
+- `/powershell`: researching, writing, running, testing, and documenting PowerShell; loaded by Claude or run by hand
 
 ## What's tracked
 
