@@ -28,6 +28,7 @@ Skills:
 - `/commit-merge`: commits, then merges the branch into the main branch locally, without pushing or pulling
 - `/project-review [instructions]`: read-only review of the whole project
 - `/bash [task]`: research, write, check, run, and document Bash; also loaded by Claude when it works on shell scripts
+- `/justfile [task]`: write, run, and document justfiles, preferred over Makefiles; also loaded by Claude in projects with a justfile
 - `nix`: loaded by Claude in Nix projects; not run by hand
 
 ## What's tracked
