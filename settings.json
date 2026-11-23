@@ -93,7 +93,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix"
+            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix bash"
           }
         ]
       }

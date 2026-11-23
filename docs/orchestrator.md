@@ -25,7 +25,7 @@ The rest of this file holds what has no such place: `settings.json` can't carry 
   - `fatal: cannot use bare repository` means this setting fired; pass `--git-dir` to work in a bare repo of your own.
   - Git reads only one `GIT_CONFIG_COUNT` list. These values replace any you export before starting Claude Code, and a dev shell or script that sets its own turns the protection off for its commands.
 - `GIT_OPTIONAL_LOCKS=0`: read-only git commands don't take `.git/index.lock`, so a reviewer doesn't collide with a worker in the same checkout.
-- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md` isn't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
+- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md` and `bash.md` aren't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
 
 ## Choices that span files
 
