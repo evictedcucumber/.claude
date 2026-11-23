@@ -20,7 +20,7 @@ Read the project's CLAUDE.md, README, and existing scripts first: their shebang,
 ## Writing scripts
 
 - Write Bash. Bash is my standard shell. Don't use `sh`, `zsh`, `fish`, or another shell unless I ask for it, or you're editing an existing script written for it. If a target can only run `sh` (dash, busybox), tell me and ask before writing POSIX `sh`.
-- Shebang `#!/usr/bin/env bash`; NixOS has no `/bin/bash`.
+- Shebang `#!/usr/bin/env bash`; `/bin/bash` isn't guaranteed to exist, for example on NixOS.
 - Start with `set -euo pipefail`, and know its gaps:
   - `-e` doesn't fire inside `if`, `while`, `&&`, or `||` conditions, or in functions called from them.
   - `local x=$(cmd)` and `export x=$(cmd)` hide `cmd`'s failure. Declare first, then assign.
@@ -40,8 +40,15 @@ Read the project's CLAUDE.md, README, and existing scripts first: their shebang,
 
 ## Shell in other files
 
-- Makefile: each recipe line runs in its own shell, and `$` is written `$$`.
-- justfile: each recipe line runs in its own shell unless the recipe has a shebang or the `[script]` attribute.
+- justfile: load the `justfile` skill.
+- Makefile, only when the project already uses Make: recipes run in `/bin/sh`, and Make ignores `$SHELL` from the environment. Switch to bash at the top:
+
+  ```make
+  SHELL := bash
+  .SHELLFLAGS := -euo pipefail -c
+  ```
+
+  Each recipe line runs in its own shell unless `.ONESHELL:` is set, and `$` is written `$$`. macOS ships GNU Make 3.81, which lacks `.SHELLFLAGS` and `.ONESHELL`.
 - GitHub Actions: set `shell: bash` on a `run:` step to get `-eo pipefail`; the default is only `-e`. Pass `${{ … }}` values that come from users (titles, branch names, inputs) through `env:` and quote them, never inline them into the script.
 - Nix: escape interpolation in `''…''` strings as `''${var}`.
 
