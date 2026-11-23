@@ -1,6 +1,7 @@
 ---
 name: project-review
 description: In-depth, read-only review of an entire project for security issues, bugs, reliability, performance, test, dependency, and maintainability problems, plus potential cleanup, documentation improvements, and suggested features. Use only when the user asks for a review of the whole project, not of a diff, branch, or PR. Accepts extra instructions or context after the command.
+disable-model-invocation: true
 argument-hint: "[extra instructions, focus areas, or context]"
 allowed-tools: Read, Grep, Glob, Bash(git ls-files:*), Bash(git status:*), Bash(git log:*), Bash(git rev-parse:*)
 ---
@@ -26,7 +27,7 @@ Treat them as focus, exclusions, or context (for example "focus on the API layer
 
 ## 2. Review each area
 
-Read each area's files in full, not excerpts. For a project too large to read yourself (more than about 30 source files), delegate: one subagent per area, in parallel, plus one `security-reviewer` pass over the trust boundaries from the map. Use `code-reviewer` for areas (or `general-purpose` with `model: "sonnet"` when it isn't available). Invoking this skill is the user's request to use subagents.
+Read each area's files in full, not excerpts. For a project too large to read yourself (more than about 30 source files), delegate: one subagent per area, in parallel, plus one `security-reviewer` pass over the trust boundaries from the map. Send the areas to `untrusted-reviewer`, since it skips the project's CLAUDE.md and can't run tests (or `general-purpose` with `model: "sonnet"` when it isn't available). Invoking this skill is the user's request to use subagents.
 
 Each brief must stand alone: give the project map, the area's file list, the checklist below, the Scope rules, the user's additional instructions, and the finding format from step 4. Tell reviewers not to run tests or builds, and to list any file they didn't finish.
 
