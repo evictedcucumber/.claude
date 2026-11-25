@@ -27,6 +27,7 @@ Skills:
 - `/commit`: commits the current branch or worktree and nothing else
 - `/commit-merge`: commits, then merges the branch into the main branch locally, without pushing or pulling
 - `/project-review [instructions]`: read-only review of the whole project
+- `/research <prompt>`: read-only research grounded in the current project; reports findings, implements nothing
 - `nix`: loaded by Claude in Nix projects; not run by hand
 
 ## What's tracked
