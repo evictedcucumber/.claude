@@ -4,9 +4,12 @@
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5",
     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1",
     "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_NO_LAZY_FETCH": "1",
     "GIT_CONFIG_COUNT": "1",
     "GIT_CONFIG_KEY_0": "safe.bareRepository",
-    "GIT_CONFIG_VALUE_0": "explicit"
+    "GIT_CONFIG_VALUE_0": "explicit",
+    "POWERSHELL_TELEMETRY_OPTOUT": "1",
+    "POWERSHELL_UPDATECHECK": "Off"
   },
   "permissions": {
     "deny": [
@@ -31,18 +34,8 @@
       "Read(~/.config/nix/nix.conf)",
       "Read(**/.env)",
       "Read(//**/.env)",
-      "Read(**/.env.local)",
-      "Read(//**/.env.local)",
-      "Read(**/.env.*.local)",
-      "Read(//**/.env.*.local)",
-      "Read(**/.env.production)",
-      "Read(//**/.env.production)",
-      "Read(**/.env.development)",
-      "Read(//**/.env.development)",
-      "Read(**/.env.staging)",
-      "Read(//**/.env.staging)",
-      "Read(**/.env.test)",
-      "Read(//**/.env.test)",
+      "Read(**/.env.*)",
+      "Read(//**/.env.*)",
       "Bash(git push)",
       "Bash(git push *)",
       "Bash(git -C * push)",
@@ -93,7 +86,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix"
+            "command": "\"$HOME/.claude/hooks/shared-rules-context.sh\" nix powershell bash justfile"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/check-setup.sh\""
           }
         ]
       }

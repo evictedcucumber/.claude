@@ -4,7 +4,7 @@ description: Measures and improves performance, such as slow functions, endpoint
 model: claude-sonnet-5-5
 effort: high
 maxTurns: 60
-disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments
+disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments, mcp__*
 color: orange
 ---
 

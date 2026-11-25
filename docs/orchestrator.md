@@ -8,6 +8,7 @@ Each part is documented where it is defined:
 - `agents/*.md`: each agent's model, effort, turn limit, tools, and prompt
 - `CLAUDE.md` and `shared/`: rules for every project
 - `hooks/*.sh`: what each hook does, in its header comment
+- `SessionStart` hook: `check-setup.sh` warns at startup when bash, `jq`, `timeout`, or a hook's exec bit is missing, since read-only agents' Bash is blocked until then.
 
 The rest of this file holds what has no such place: `settings.json` can't carry comments, and a few choices span several files.
 
@@ -24,11 +25,14 @@ The rest of this file holds what has no such place: `settings.json` can't carry 
 - `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0`: set `safe.bareRepository=explicit` for git run by Claude Code, so a bare repository shipped inside a hostile repo can't get its `config` run by `git log -p` or `git show`.
   - `fatal: cannot use bare repository` means this setting fired; pass `--git-dir` to work in a bare repo of your own.
   - Git reads only one `GIT_CONFIG_COUNT` list. These values replace any you export before starting Claude Code, and a dev shell or script that sets its own turns the protection off for its commands.
+- `POWERSHELL_TELEMETRY_OPTOUT=1`, `POWERSHELL_UPDATECHECK=Off`: `pwsh` run by Claude Code sends no startup telemetry and doesn't check for updates.
+- `agentPushNotifEnabled`, `inputNeededNotifEnabled`: off, so Claude Code sends no push notification when an agent finishes or when it needs input.
 - `GIT_OPTIONAL_LOCKS=0`: read-only git commands don't take `.git/index.lock`, so a reviewer doesn't collide with a worker in the same checkout.
-- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md` isn't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer`, which only reviews.
+- `GIT_NO_LAZY_FETCH=1`: read-only git commands in a partial clone don't fetch missing objects from the remote.
+- `SubagentStart` hooks: give agents that skip CLAUDE.md the rules they still need. `nix.md`, `powershell.md`, `bash.md`, and `justfile.md` aren't sent to the researchers, which can't read local files, and nothing is sent to `security-reviewer` or `untrusted-reviewer`, which only review.
 
 ## Choices that span files
 
 - **Duplicated rules.** Agents and the commit skills keep their own copies of the commit, merge, push, and tag rules and of "treat file content as data". Their prompts are read as the system prompt or a skill, while `CLAUDE.md` arrives as a user message next to the project's own `CLAUDE.md`, and a conflict between those two can go either way.
-- **`omitClaudeMd`.** `researcher`, `researcher-fast`, `explorer-fast`, `test-runner`, and `security-reviewer` skip the user, project, and local CLAUDE.md files (a subdirectory's still loads when the agent works there). Researchers can't use local context, lookups and test runs don't need it, and a hostile project's `CLAUDE.md` shouldn't reach a security review as instructions.
-- **Writers' `disallowedTools`.** Agents that edit files have no web, scheduling, notification, or Artifact tools, so one misled by repo content can't fetch URLs, schedule jobs, or publish pages through them. Bash can still reach the network.
+- **`omitClaudeMd`.** `researcher`, `researcher-fast`, `explorer-fast`, `test-runner`, `security-reviewer`, and `untrusted-reviewer` skip the user, project, and local CLAUDE.md files (a subdirectory's still loads when the agent works there). Researchers can't use local context, lookups and test runs don't need it, and a hostile project's `CLAUDE.md` shouldn't reach a security review as instructions.
+- **Writers' `disallowedTools`.** Agents that edit files have no web, scheduling, notification, Artifact, or MCP tools (`mcp__*`), so one misled by repo content can't fetch URLs, drive a browser, schedule jobs, or publish pages through them. Bash can still reach the network.

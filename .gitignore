@@ -5,6 +5,7 @@
 # Config
 !.gitignore
 !README.md
+!justfile
 !LICENSE
 !settings.json
 !/CLAUDE.md
@@ -27,9 +28,10 @@
 !docs/**
 !skills/
 !skills/**
+!scripts/
+!scripts/**
 
 # Never commit, even if re-included above
-.credentials.json
 settings.local.json
 .env
 *.key

@@ -8,21 +8,31 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Shellcheck
-        run: shellcheck hooks/*.sh
+        run: shellcheck hooks/*.sh scripts/*.sh
       - name: Read-only hook tests
         run: hooks/test-readonly-bash.sh
       - name: Built-in agent context hook output
         run: hooks/builtin-agent-context.sh | jq -e '.hookSpecificOutput.hookEventName == "SubagentStart"'
       - name: Shared rules hook output
-        run: hooks/shared-rules-context.sh scope security nix | jq -e '.hookSpecificOutput.additionalContext | length > 0'
+        run: |
+          jq -r '.hooks.SubagentStart[].hooks[].command | select(contains("shared-rules-context.sh")) | split(" ")[1:][]' settings.json |
+            xargs hooks/shared-rules-context.sh |
+            jq -e '.hookSpecificOutput.additionalContext | length > 0'
       - name: Validate settings.json
         run: |
           pipx run check-jsonschema==0.38.2 \
-            --schemafile https://json.schemastore.org/claude-code-settings.json \
+            --schemafile https://raw.githubusercontent.com/SchemaStore/schemastore/af26ac7e94ec248966b90cd5bb6dee8b1ff59bce/src/schemas/json/claude-code-settings.json \
             settings.json
+      - name: Lint agent and skill config
+        run: scripts/lint-config.sh

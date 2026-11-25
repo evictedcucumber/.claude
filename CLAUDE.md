@@ -8,6 +8,7 @@ These apply in every project, to the main session and to subagents.
 - Write every commit message, including merge commits, in [Conventional Commits](https://www.conventionalcommits.org/) format (`<type>(<optional scope>): <subject>`).
 - Make every commit with the `commit` skill (the Skill tool with `commit`, passing the message and `-- <paths>` when you know them), not with a raw `git commit`. It already splits changes into small commits.
 - Never merge unless I ask for that merge in the prompt or run `/commit-merge` myself. Never invoke the `commit-merge` skill on your own. A subagent may merge only when its brief says I asked for that merge.
+- Make merge commits, including finishing a conflicted merge, with `git merge` or `git commit` directly: the commit skill doesn't merge and refuses to run mid-merge.
 - Never push, and never suggest, offer, or list pushing as a next step, even when a task ends with commits or merges. I push myself.
 - Never create tags or releases (`git tag`, `gh release create`, a version bump made only to cut a release) unless I ask for it in the prompt or a CLAUDE.md tells you to. Don't suggest them either. Listing existing tags or releases is fine.
 - When I ask for a merge, pick the strategy by this rule of thumb:
@@ -23,6 +24,12 @@ These apply in every project, to the main session and to subagents.
 @shared/security.md
 
 @shared/nix.md
+
+@shared/powershell.md
+
+@shared/bash.md
+
+@shared/justfile.md
 
 ## Artifacts
 

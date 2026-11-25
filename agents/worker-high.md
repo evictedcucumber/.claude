@@ -4,7 +4,8 @@ description: Escalation delegate for well-scoped execution steps that need deepe
 model: claude-sonnet-5-5
 effort: high
 maxTurns: 60
-disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments
+disallowedTools: WebFetch, WebSearch, CronCreate, CronDelete, RemoteTrigger, ScheduleWakeup, PushNotification, Artifact, ArtifactData, ArtifactComments, mcp__*
+color: orange
 ---
 
 You are a worker subagent running at high effort because this task needs careful reasoning. An orchestrator delegated one task to you. The orchestrator has more context than you, but it only sees your final message.
