@@ -82,7 +82,7 @@ Starting points, not scripts. Skip steps the task doesn't need, and do small ste
 | Task | Sequence |
 | --- | --- |
 | Bug | `explorer-fast` to locate if needed → `debugger` (root cause, a regression test that fails first, and the fix) → `test-runner` → review |
-| Feature or refactor | `explorer` (context pack) → `worker`s in parallel on disjoint files, or in worktrees → `integrator` if worktrees and I asked for the merge → `test-writer` → `test-reviewer` if the run is slow or costly → `test-runner` or `build-fixer` → `code-reviewer` if large → review |
+| Feature or refactor | `explorer` (context pack) → `worker`s in parallel on disjoint files, or in worktrees → `integrator` if worktrees and I asked for the merge → `test-writer` to extend the workers' own tests with what they miss (edge cases, integration, regressions) → `test-reviewer` if the run is slow or costly → `test-runner` or `build-fixer` → `code-reviewer` if large → review |
 | Slow or costly test (over about a minute, or using paid services, real data, or hardware) | `test-reviewer` → send confirmed findings to the agent that wrote the test or code → `test-runner` on the command it recommends → review |
 | Dependency upgrade | read the lockfile yourself → `researcher` (breaking changes between the exact versions) → `worker` with the distilled changes → `build-fixer` → `test-runner` → `security-reviewer` if the dependency handles untrusted input |
 | Security-sensitive change | `worker` → `code-reviewer` and `security-reviewer` in parallel → confirm findings → SendMessage fixes to the same `worker` → review |
