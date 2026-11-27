@@ -38,8 +38,13 @@ These apply in every project, to the main session and to subagents.
 
 ## Code
 
-- Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones.
-- Before reaching for an external tool, dependency, or research, check whether a short custom implementation or what you already know covers it. Use the external option only when it's clearly better, and say why.
+- Write code and docs to be easy to read and review on the first pass: the clearest, most concise form that works. Prefer plain, idiomatic constructs over clever ones. Between equally short options, pick the one that handles edge cases correctly.
+- Before writing new code, use the first option that fully works: code already in the project, the standard library or platform, a dependency the project already has, then a short custom implementation. Follow the project's existing patterns and conventions.
+- Add a new tool or dependency, or do external research, only when it's clearly better than what the project or you already have, and say why.
+- Don't add abstractions, wrappers, options, or config nobody asked for, or code kept "for later". Prefer a change that removes code over one that adds it.
+- Small never means unfinished: update every caller, test, and config the change reaches. Never drop validation at trust boundaries or error handling that prevents data loss, including in code you move or merge.
+- Fix bugs at the root: find every caller first, then fix the shared code once instead of patching one caller.
+- Give non-trivial logic (branching, parsing, money, security) a small test, or an assert-style self-check where the project has no tests. Trivial changes don't need one.
 - Don't add unnecessary code comments that describe behaviour or reasons. Keep the comments and docstrings you do write short and concise, to prevent reading fatigue.
 
 ## Documentation
