@@ -10,13 +10,13 @@ git clone <this-repo-url> ~/.claude
 
 If `~/.claude` already exists, clone elsewhere and copy the tracked files over, or run `git init` in `~/.claude` and add this repo as `origin`.
 
-If you copy files instead of cloning, keep the scripts executable. A hook that can't run is a non-blocking error, so a non-executable `readonly-bash.sh` silently turns the read-only restriction off:
+If you copy files instead of cloning, keep the scripts executable. A hook that can't run is a non-blocking error, so a non-executable `readonly-bash.sh` silently turns the read-only restriction off, and a non-executable `turn-budget.sh` silently stops the turn-budget notes:
 
 ```bash
-chmod +x ~/.claude/hooks/*.sh && ~/.claude/hooks/test-readonly-bash.sh
+chmod +x ~/.claude/hooks/*.sh && ~/.claude/hooks/test-readonly-bash.sh && ~/.claude/hooks/test-turn-budget.sh
 ```
 
-The hook needs `jq`.
+The hooks need `jq`.
 
 ## What's tracked
 
@@ -24,7 +24,7 @@ The `.gitignore` is an allowlist: everything is ignored unless it is explicitly 
 
 - `settings.json`: global settings
 - `agents/`: global subagents (see the table below)
-- `hooks/`: hook scripts used by agents (`readonly-bash.sh` and its tests, see "Read-only agents")
+- `hooks/`: hook scripts used by agents (`readonly-bash.sh`, see "Read-only agents"; `turn-budget.sh`, see "Report" under the orchestrator setup; and their tests)
 - `output-styles/`: output styles (`orchestrator.md`)
 - `skills/`: global skills: `/commit` commits the current branch or worktree and nothing else; `/commit-merge` does the same, then merges the branch into the main branch locally (fast-forward if it hasn't diverged, otherwise `--no-ff`), without pushing or pulling. Claude and the subagents make every commit through the `commit` skill; `/commit-merge` can only be started by you.
 - `.claude/CLAUDE.md`: instructions that apply only when working inside this repo
@@ -77,7 +77,7 @@ The main session runs on Opus 5.5 as planner and reviewer. Subagents do the exec
 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` means subagents can't spawn their own subagents, and they don't message each other, so every exchange goes through the orchestrator, in a fixed format each way:
 
 - **Brief (orchestrator to agent).** The output style defines the fields: Goal, Context, Scope (the files the agent owns), Constraints, Done when, Verify with, Permissions, and Return. Facts from one agent reach another only after the orchestrator has checked them and rewritten them into Context; it never forwards a report or raw web content into a writer's brief, so injected instructions can't travel from a read-only agent to one that can edit files or run commands.
-- **Report (agent to orchestrator).** Every agent ends with the same `## Report` section. It starts with `STATUS: done | partial | blocked` and ends with `Unverified:` (what to spot-check), `Open:` (decisions needed, with options and a recommendation, or what is left of a `partial` step), and `Next:` (the agent it suggests for the next step). Agents stop as soon as they are blocked, and expect a SendMessage reply that resumes them with their context intact. Each agent is told its turn budget and reports `partial` at about 80% of it; a report with no `STATUS:` line means the agent was cut off, and the orchestrator treats it as `partial`.
+- **Report (agent to orchestrator).** Every agent ends with the same `## Report` section. It starts with `STATUS: done | partial | blocked` and ends with `Unverified:` (what to spot-check), `Open:` (decisions needed, with options and a recommendation, or what is left of a `partial` step), and `Next:` (the agent it suggests for the next step). Agents stop as soon as they are blocked, and expect a SendMessage reply that resumes them with their context intact. A subagent can't see a turn counter, and one that reaches `maxTurns` is stopped before it can deliver a report, so every agent runs `hooks/turn-budget.sh` as a `PostToolUse` and `PostToolUseFailure` hook with its own `maxTurns` as the argument. The hook counts the agent's turns since its latest prompt (parallel tool calls in one response are one turn, and a SendMessage resume starts a fresh budget) from the agent's transcript, and adds a "Turn budget" note to its context once at 75% of the budget and on each of the last 4 turns, telling it to report on the last 2. It never blocks a tool call. Keep its argument equal to `maxTurns` when you change a limit; `hooks/test-turn-budget.sh` checks this. A report with no `STATUS:` line still means the agent was cut off, and the orchestrator treats it as `partial`.
 - **Context packs.** `explorer` can return a short context pack (key files, conventions, build and test commands, gotchas) that the orchestrator pastes into several briefs, so parallel workers don't each rediscover the same area.
 - **Retries.** A step that fails twice on the same agent type is escalated, re-planned, or done inline rather than sent back a third time.
 
