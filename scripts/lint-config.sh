@@ -16,6 +16,7 @@ problem() {
 frontmatter() { awk 'NR == 1 && /^---$/ { in_fm = 1; next } in_fm && /^---$/ { exit } in_fm' "$1"; }
 field() { frontmatter "$1" | sed -n "s/^$2: *//p" | head -n 1; }
 hooks_block() { frontmatter "$1" | awk '/^hooks:/ { in_hooks = 1; next } in_hooks && /^[^ ]/ { exit } in_hooks'; }
+pre_tool_use_hook() { hooks_block "$1" | awk '/^  [A-Za-z]+:/ { keep = /^  PreToolUse:/ } keep'; }
 report() { sed -n '/^## Report$/,$p' "$1"; }
 report_turns() { report "$1" | sed -n 's/.*You have at most \([0-9]*\) turns.*/\1/p' | head -n 1; }
 report_normalised() { report "$1" | sed 's/You have at most [0-9]* turns/You have at most N turns/'; }
@@ -77,7 +78,7 @@ for file in "${agents[@]}"; do
   fi
 
   if [[ ", $tools," == *", Bash,"* ]]; then
-    hooks=$(hooks_block "$file")
+    hooks=$(pre_tool_use_hook "$file")
     [[ $hooks == "${allowed_hooks[0]}" || $hooks == "${allowed_hooks[1]}" ]] ||
       problem "$file" "Bash agent lacks the exact readonly-bash.sh PreToolUse hook (matcher \"Bash|Monitor\", command ending '|| exit 2')"
   fi
