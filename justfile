@@ -13,9 +13,10 @@ check: shellcheck hook-tests builtin-agent-context shared-rules-context validate
 shellcheck:
     shellcheck hooks/*.sh scripts/*.sh
 
-# Run the read-only hook tests
+# Run the hook tests
 hook-tests:
     hooks/test-readonly-bash.sh
+    hooks/test-turn-budget.sh
 
 # Check the built-in agent context hook output
 builtin-agent-context:
