@@ -17,6 +17,8 @@ jobs:
         run: shellcheck hooks/*.sh
       - name: Read-only hook tests
         run: hooks/test-readonly-bash.sh
+      - name: Turn-budget hook tests
+        run: hooks/test-turn-budget.sh
       - name: Validate settings.json
         run: |
           pipx run check-jsonschema==0.38.2 \
