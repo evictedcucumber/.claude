@@ -22,7 +22,7 @@ git checkout main
 If you copy files instead of cloning, keep the scripts executable. A read-only agent whose hook can't run has its Bash commands blocked, and a startup check warns about it:
 
 ```bash
-chmod +x ~/.claude/hooks/*.sh && ~/.claude/hooks/test-readonly-bash.sh
+chmod +x ~/.claude/hooks/*.sh && ~/.claude/hooks/test-readonly-bash.sh && ~/.claude/hooks/test-turn-budget.sh
 ```
 
 Requirements:

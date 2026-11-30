@@ -24,6 +24,6 @@ To track a new file or directory, add a matching `!` rule to `.gitignore`.
 
 To add a skill, create `skills/<name>/SKILL.md`; the `skills/**` rule in `.gitignore` already covers it.
 
-To add an agent, copy the closest existing one, keep its `## Report` section at the end (identical across agents except the turn count; `researcher*` cite source URLs and `test-reviewer` has its own `Next:` list), and add it to the tables in `output-styles/orchestrator.md`.
+To add an agent, copy the closest existing one, keep its `## Report` section at the end (identical across agents except the turn count; `researcher*` cite source URLs and `test-reviewer` has its own `Next:` list), and give its `turn-budget.sh` hooks the same number as `maxTurns` (checked by `hooks/test-turn-budget.sh`), and add it to the tables in `output-styles/orchestrator.md`.
 
 An agent with `omitClaudeMd: true` also needs its name added to the matching `SubagentStart` matchers in `settings.json`, so it still gets the shared rules.

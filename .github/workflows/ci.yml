@@ -29,6 +29,8 @@ jobs:
           jq -r '.hooks.SubagentStart[].hooks[].command | select(contains("shared-rules-context.sh")) | split(" ")[1:][]' settings.json |
             xargs hooks/shared-rules-context.sh |
             jq -e '.hookSpecificOutput.additionalContext | length > 0'
+      - name: Turn-budget hook tests
+        run: hooks/test-turn-budget.sh
       - name: Validate settings.json
         run: |
           pipx run check-jsonschema==0.38.2 \
