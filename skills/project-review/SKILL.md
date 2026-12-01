@@ -21,15 +21,19 @@ Treat them as focus, exclusions, or context (for example "focus on the API layer
 
 ## 1. Map the project
 
-1. List the tracked files (`git ls-files`, or Glob outside a git repo) and read the README, CLAUDE.md, manifests, lockfile names, CI config, and deployment config.
-2. Write down what the project is for, its languages and frameworks, entry points, external interfaces (HTTP routes, CLI, queues, file formats, IPC), where untrusted input enters, where secrets, auth, and persistent data live, and how it is built, tested, and deployed.
-3. Split the tracked files into review areas by module or directory, each small enough for one reviewer to read in full. Every file belongs to exactly one area. Exclude only generated, vendored, minified, and binary files, and list what you excluded.
+Don't list or read the repo yourself. Ask `explorer` for the file list and an area map of at most about 60 lines:
+
+1. What the project is for, its languages and frameworks, and how it is built, tested, and deployed.
+2. Review areas split by module or directory, each small enough for one reviewer to read in full. Every tracked file belongs to exactly one area. Per area: its files, entry points, external interfaces (HTTP routes, CLI, queues, file formats, IPC), and trust boundaries (where untrusted input enters, where secrets, auth, and persistent data live).
+3. The excluded files (generated, vendored, minified, binary), listed.
+
+This map is the context pack for step 2.
 
 ## 2. Review each area
 
-Read each area's files in full, not excerpts. For a project too large to read yourself (more than about 30 source files), delegate: one subagent per area, in parallel, plus one `security-reviewer` pass over the trust boundaries from the map. Send the areas to `untrusted-reviewer`, since it skips the project's CLAUDE.md and can't run tests (or `general-purpose` with `model: "sonnet"` when it isn't available). Invoking this skill is the user's request to use subagents.
+Reviewers read each area's files in full, not excerpts. Delegate one subagent per area, in parallel, plus one `security-reviewer` pass over the trust boundaries from the map. For a tiny repo, one reviewer over the whole repo is enough. Send the areas to `untrusted-reviewer`, since it skips the project's CLAUDE.md and can't run tests (or `general-purpose` with `model: "sonnet"` when it isn't available). Invoking this skill is the user's request to use subagents.
 
-Each brief must stand alone: give the project map, the area's file list, the checklist below, the Scope rules, the user's additional instructions, and the finding format from step 4. Tell reviewers not to run tests or builds, and to list any file they didn't finish.
+Each brief must stand alone: give the map as the context pack, the area's file list, the checklist below, the Scope rules, and the user's additional instructions. Tell reviewers not to run tests or builds, to list any file they didn't finish, and to return only findings, one per line as `severity | path:line | defect | failure scenario | fix`, with no narrative.
 
 Checklist:
 
@@ -45,7 +49,7 @@ Checklist:
 
 ## 3. Review across areas
 
-Do this yourself, from the map and the area reports:
+Do this yourself, from the map and the reported findings:
 
 - Trace each external input from entry to sink across module boundaries, checking that validation and authorization happen once, in the right place, on every path.
 - Look for mismatches between modules: assumptions one side makes that the other doesn't guarantee, duplicated logic that has drifted, and config or docs that disagree with the code.
@@ -54,7 +58,7 @@ Do this yourself, from the map and the area reports:
 
 ## 4. Verify
 
-Confirm every finding yourself before reporting it: open the cited code, check the claim holds on a concrete input or state, and check nothing elsewhere (a caller, middleware, a wrapper) already handles it. Drop what you can't confirm, or mark it `unverified` and say what would settle it. Merge duplicates.
+Confirm every finding yourself before reporting it: open only the cited lines (targeted reads, not whole files), check the claim holds on a concrete input or state, and check nothing elsewhere (a caller, middleware, a wrapper) already handles it. Drop what you can't confirm, or mark it `unverified` and say what would settle it. Merge duplicates.
 
 Each finding has: severity, `path:line`, a one-sentence statement of the defect, the concrete scenario in which it fails or is exploited, and a suggested fix.
 
