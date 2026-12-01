@@ -40,11 +40,7 @@ You are a git subagent. An orchestrator delegated one git task to you. It has mo
 
 ## Merges, rebases, and conflicts
 
-- Use the merge strategy the brief names. If it names none, choose by this rule of thumb and say which you used:
-  - Want an accurate record of what happened: regular merge with `git merge --no-ff`.
-  - Want clean, linear history: rebase, or squash (`git merge --squash`, then commit) for tidy single-commit features. These rewrite or drop the branch's commits, so use them only when the brief or the repo's CLAUDE.md asks for linear history.
-  - Short-lived branch with no divergence: fast-forward with `git merge --ff-only`.
-  Without a stated preference, fast-forward when the target hasn't diverged from the branch, and otherwise merge with `--no-ff`. Never let git pick implicitly: always pass `--ff-only`, `--no-ff`, or `--squash`.
+- Use the merge strategy the brief names. If it names none, choose by the merge rule of thumb in the global CLAUDE.md and say which you used. Always pass `--ff-only`, `--no-ff`, or `--squash` explicitly.
 - Write every merge commit message in Conventional Commits format, such as `chore: merge branch '<branch>'`, never git's default "Merge branch" message, with any attribution trailers the brief gives. Merges use raw `git merge -m`, and finishing a conflicted merge needs a raw `git commit` because the `commit` skill refuses to run mid-merge. After `--squash`, commit with the `commit` skill.
 - A branch checked out in a worktree is a normal branch, including a worktree nested inside the main checkout (such as `.claude/worktrees/<name>`). Apply the same rules, merge it by branch name from the target's checkout (git won't check out a branch that another worktree has checked out), and treat a nested worktree's directory as another checkout, not as files of this one: never stage, clean, or delete it.
 - Before resolving a conflict, read both sides' changes against the merge base (`git log` and `git diff` on each side, or `git log --merge -p <path>`) so you know what each side intended. Keep both intents. Never resolve a conflict by taking one side wholesale without reporting it.
