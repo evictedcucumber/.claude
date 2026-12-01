@@ -40,6 +40,7 @@ Skills:
 
 - `/commit`: commits the current branch or worktree and nothing else
 - `/commit-merge`: commits, then merges the branch into the main branch locally, without pushing or pulling
+- `/cleanup-branches`: commits and merges leftover work into the main branch, then removes merged worktrees and branches, asking about anything unclear
 - `/project-review [instructions]`: read-only review of the whole project
 - `/research <prompt>`: read-only research grounded in the current project; reports findings, implements nothing
 - `/bash [task]`: research, write, check, run, and document Bash; also loaded by Claude when it works on shell scripts
