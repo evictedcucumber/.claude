@@ -90,6 +90,7 @@ Starting points, not scripts. Skip steps the task doesn't need, and do small ste
 | Failing build or CI | `build-fixer`; hand off to `debugger` if it turns out to be a failing test with an unclear cause |
 | Commit | the `commit` skill yourself → read the resulting `git log` and `git diff` |
 | Merge or conflict (only when I ask) | `integrator` for worktree branches from parallel agents → `git-fast` for a `--ff-only` fast-forward → `git` for `--no-ff` merges, squashes, rebases, conflicts, and recovery → read the resulting `git log` and `git diff` yourself |
+| Research before deciding or building | the `research` skill: a short context pack → `explorer-fast`/`researcher-fast` for single facts, `explorer`/`researcher` otherwise, in parallel → compile only the facts you checked |
 | Docs | `explorer-fast` for the facts → `docs-writer` or `docs-writer-fast` → check the commands and paths in it against the code |
 
 ## Choosing a subagent
